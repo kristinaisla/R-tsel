@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine erste HTML-Seite</title>
+  <style>
+    /* PNG immer über den Sternen anzeigen */
+    .top-image {
+      position: relative;
+      z-index: 2;
+    }
+    /* Animierte Sterne im Hintergrund */
+    .star-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star-emoji {
+      position: absolute;
+      font-size: 2.2em;
+      opacity: 0.7;
+      animation: bounce 3.5s infinite alternate cubic-bezier(.5,1.8,.5,-0.8);
+    }
+    .star1 { left: 10vw; top: 12vh; animation-delay: 0s; }
+    .star2 { left: 70vw; top: 18vh; animation-delay: 0.7s; }
+    .star3 { left: 40vw; top: 60vh; animation-delay: 1.2s; }
+    .star4 { left: 80vw; top: 80vh; animation-delay: 2.1s; }
+    .star5 { left: 20vw; top: 75vh; animation-delay: 1.7s; }
+    .star6 { left: 60vw; top: 40vh; animation-delay: 2.8s; }
+    @keyframes bounce {
+      0%   { transform: translateY(0) scale(1) rotate(0deg); }
+      30%  { transform: translateY(-30px) scale(1.1) rotate(-10deg); }
+      60%  { transform: translateY(20px) scale(0.95) rotate(10deg); }
+      100% { transform: translateY(-10px) scale(1.05) rotate(-5deg); }
+    }
+    .raetsel-grid td:hover {
+      background: #ff69b4;
+      color: #fff;
+      transition: background 0.2s, color 0.2s;
+    }
+    .raetsel-grid td.activated {
+      background: #e53935 !important;
+      color: #fff;
+    }
+    .raetsel-grid td:hover {
+      background: #ff69b4;
+      color: #fff;
+      transition: background 0.2s, color 0.2s;
+    }
+    .raetsel-container {
+      margin-top: 70px;
+    }
+    body {
+      font-family: Helvetica, Arial, sans-serif;
+    margin: 0 auto 80vw auto;
+  color: #c62828;
+      margin: 16px;
+    }
+    *:not(.raetsel-container):not(.raetsel-container *) {
+      color: #c62828 !important;
+    }
+    img {
+      display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0;
+  margin-bottom: 10px;
+  max-width: 98vw;
+      width: 100%;
+      height: auto;
+    }
+    .raetsel-container {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    }
+    .raetsel-grid-wrapper {
+      display: inline-block;
+      border: 2.5px solid #bb3399;
+      border-radius: 14px;
+      padding: 4px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin: 16px auto;
+    }
+    .raetsel-grid {
+      border-collapse: separate;
+      border-spacing: 2px;
+      margin: 0;
+    }
+    .raetsel-grid td {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid #bb3399;
+      text-align: center;
+      vertical-align: middle;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1em;
+      background: #fff;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .raetsel-grid td:hover {
+      background: #ff69b4;
+      color: #fff;
+    }
+    .raetsel-grid td.activated {
+      background: #e53935 !important;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="star-bg">
+    <span class="star-emoji star1">⭐️</span>
+    <span class="star-emoji star2">🌟</span>
+    <span class="star-emoji star3">✨</span>
+    <span class="star-emoji star4">⭐️</span>
+    <span class="star-emoji star5">🌟</span>
+    <span class="star-emoji star6">✨</span>
+  </div>
+    <img src="type-1761579038.png" alt="Puzzle-Header" class="top-image" style="display:block; margin:0 auto; max-width:98vw; width:400px; height:auto;">
+  <div class="raetsel-container">
+    <!-- Checkliste entfernt -->
+  <!-- Sticker entfernt -->
+    <table class="raetsel-grid">
+      <tr><td>C</td><td>P</td><td>T</td><td>V</td><td>J</td><td>T</td><td>W</td><td>Z</td><td>R</td><td>M</td><td>M</td><td>R</td></tr>
+      <tr><td>P</td><td>A</td><td>U</td><td>L</td><td>R</td><td>B</td><td>E</td><td>L</td><td>D</td><td>D</td><td>L</td><td>V</td></tr>
+      <tr><td>Q</td><td>P</td><td>O</td><td>L</td><td>E</td><td>S</td><td>U</td><td>Q</td><td>D</td><td>T</td><td>Q</td><td>L</td></tr>
+      <tr><td>A</td><td>C</td><td>P</td><td>B</td><td>I</td><td>I</td><td>E</td><td>W</td><td>L</td><td>V</td><td>R</td><td>N</td></tr>
+      <tr><td>T</td><td>L</td><td>O</td><td>U</td><td>T</td><td>D</td><td>R</td><td>O</td><td>L</td><td>Y</td><td>V</td><td>Y</td></tr>
+      <tr><td>Q</td><td>S</td><td>L</td><td>R</td><td>S</td><td>Z</td><td>J</td><td>A</td><td>O</td><td>W</td><td>D</td><td>Z</td></tr>
+      <tr><td>K</td><td>J</td><td>T</td><td>L</td><td>O</td><td>B</td><td>H</td><td>H</td><td>M</td><td>Z</td><td>H</td><td>W</td></tr>
+      <tr><td>M</td><td>D</td><td>L</td><td>G</td><td>Y</td><td>K</td><td>N</td><td>L</td><td>B</td><td>R</td><td>Q</td><td>V</td></tr>
+      <tr><td>P</td><td>A</td><td>X</td><td>Y</td><td>G</td><td>W</td><td>E</td><td>Q</td><td>Z</td><td>T</td><td>G</td><td>A</td></tr>
+      <tr><td>O</td><td>C</td><td>W</td><td>D</td><td>U</td><td>N</td><td>Q</td><td>T</td><td>G</td><td>N</td><td>M</td><td>K</td></tr>
+      <tr><td>S</td><td>H</td><td>A</td><td>J</td><td>A</td><td>M</td><td>T</td><td>N</td><td>A</td><td>S</td><td>I</td><td>L</td></tr>
+      <tr><td>G</td><td>W</td><td>I</td><td>M</td><td>K</td><td>N</td><td>G</td><td>R</td><td>G</td><td>J</td><td>I</td><td>U</td></tr>
+      <tr><td>E</td><td>A</td><td>E</td><td>T</td><td>T</td><td>B</td><td>A</td><td>K</td><td>A</td><td>Y</td><td>I</td><td>F</td></tr>
+    </table>
+    <ul class="checkliste" style="list-style:none; margin:32px 0 0 0; padding:0; text-align:left; max-width:340px; font-size:0.8em;">
+      <li><label><input type="checkbox"> Namen laut rufen ⭐️</label></li>
+      <li><label><input type="checkbox"> Andere Personen nach Hilfe fragen. ⭐️</label></li>
+      <li><label><input type="checkbox"> Person mit Namen in ein Gespräch verwickeln. ⭐️</label></li>
+    </ul>
+    <form id="sterne-form" style="margin-top:24px; display:flex; align-items:center; gap:12px;">
+      <label for="sterne-select" style="font-size:11pt;">Sterne erreicht:</label>
+      <select id="sterne-select" name="sterne" style="font-size:11pt; padding:2px 8px; border-radius:6px; border:1px solid #bb3399;">
+        <option value="1">1 ⭐️</option>
+        <option value="2">2 ⭐️⭐️</option>
+        <option value="3">3 ⭐️⭐️⭐️</option>
+      </select>
+      <button type="submit" style="font-size:11pt; background:#ff69b4; color:#fff; border:none; border-radius:6px; padding:4px 16px; cursor:pointer;">Weiter</button>
+    </form>
+  </div>
+</body>
+  <script>
+    document.getElementById('sterne-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = 'https://random.interaction.world/walk-randomizer/steps/01/';
+    });
+  </script>
+  <!-- Rätsel-Sound -->
+  <audio id="raetsel-sound" preload="auto">
+    <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_12b6fae1b2.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    // Für Touch und Klick: Zelle wird rot und Sound wird abgespielt
+    const sound = document.getElementById('raetsel-sound');
+    document.querySelectorAll('.raetsel-grid td').forEach(cell => {
+      cell.addEventListener('click', function() {
+        this.classList.toggle('activated');
+        if (sound) {
+          sound.currentTime = 0;
+          sound.play();
+        }
+      });
+      cell.addEventListener('touchstart', function() {
+        this.classList.add('activated');
+        if (sound) {
+          sound.currentTime = 0;
+          sound.play();
+        }
+      });
+    });
+  </script>
+</html>
